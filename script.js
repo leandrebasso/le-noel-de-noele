@@ -244,6 +244,9 @@
     if (cible && cible.focus) cible.focus();
     if (aCelebrer) {
       aCelebrer = false;
+      sectionFinale.classList.remove("final--apparait");
+      void sectionFinale.offsetWidth;
+      sectionFinale.classList.add("final--apparait");
       window.setTimeout(function () {
         sectionFinale.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
       }, 260);
