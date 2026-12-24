@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joyeux Noël, Noële</title>
+  <meta name="description" content="Un petit village de Noël rien que pour Noële : un sapin à toucher, six cadeaux à ouvrir, et beaucoup d’amour dedans.">
+  <meta name="theme-color" content="#1F3D34">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Joyeux Noël, Noële">
+  <meta property="og:description" content="Un sapin, six cadeaux à ouvrir et beaucoup d’amour. Tout est pour toi.">
+  <meta property="og:image" content="https://leandrebasso.github.io/le-noel-de-noele/img/etoile.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='35' r='26' fill='%23C4473D'/%3E%3Cpath d='M32 13l5.2 12.6L51 26.8 39.6 36l4 13.8L32 42.4 20.4 49.8l4-13.8L13 26.8l13.8-1.2z' fill='%23F2D48C'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="entete">
+    <span class="entete__marque">Pour Noële</span>
+    <span class="entete__date">Noël 2026</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="hero__surtitre">Le 24 décembre</p>
+      <h1 class="hero__titre">Joyeux Noël, <em>Noële</em></h1>
+      <p class="hero__texte">Un sapin rien que pour toi, des cadeaux à ouvrir, et tout mon amour glissé dedans.</p>
+      <p class="hero__consigne">Clique sur les cadeaux au pied du sapin. Et touche les boules : elles aussi ont un secret.</p>
+    </section>
+
+    <section class="scene" id="scene" aria-label="Le sapin et les cadeaux de Noële">
+      <div class="scene__flocons" id="flocons" aria-hidden="true"></div>
+
+      <div class="sapin" id="sapin">
+        <img class="sapin__image" src="img/sapin.webp" width="760" height="1351" alt="Un sapin de Noël peint à l’aquarelle, chargé de petites lumières dorées, avec son étoile et son pot en céramique" draggable="false">
+      </div>
+
+      <p class="voeu" id="voeu" aria-live="polite">Touche les boules du sapin : chacune cache un petit vœu.</p>
+
+      <div class="cadeaux" id="cadeaux"></div>
+
+      <p class="compteur" id="compteur" aria-live="polite"></p>
+
+      <noscript>
+        <p style="text-align:center;margin:24px auto 0;max-width:40ch;position:relative;z-index:1">Active JavaScript dans ton navigateur pour ouvrir les cadeaux.</p>
+      </noscript>
+    </section>
+
+    <section class="final" id="final" hidden aria-label="Le dernier cadeau">
+      <div class="final__carte">
+        <img class="final__img" src="img/etoile.jpg" width="720" height="720" alt="Une grande étoile dorée peinte à l’aquarelle, entourée de petites étoiles" loading="lazy">
+        <p class="final__surtitre" id="final-surtitre">Le dernier cadeau</p>
+        <h2 class="final__titre" id="final-titre">Celui qui ne rentre dans aucune boîte</h2>
+        <p class="final__texte" id="final-texte"></p>
+        <p class="final__signature" id="final-signature"></p>
+        <button class="bouton" id="bouton-bisou" type="button">Recevoir un bisou</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <strong>Fait avec tout mon amour, pour toi.</strong>
+    Noël 2026 · Tu peux revenir quand tu veux, le site se souvient des cadeaux déjà ouverts.
+  </footer>
+
+  <!-- La fenêtre qui s’ouvre quand on clique sur un cadeau -->
+  <div class="modale" id="modale" hidden>
+    <div class="modale__fond" data-fermer></div>
+    <div class="modale__carte" id="modale-carte" role="dialog" aria-modal="true" aria-labelledby="modale-titre" aria-describedby="modale-texte">
+      <button class="modale__fermer" type="button" data-fermer aria-label="Fermer le cadeau">✕</button>
+      <div class="modale__image"><img id="modale-img" src="" alt=""></div>
+      <div class="modale__contenu">
+        <p class="modale__surtitre" id="modale-num"></p>
+        <h2 class="modale__titre" id="modale-titre"></h2>
+        <p class="modale__texte" id="modale-texte"></p>
+        <p class="modale__signature" id="modale-signature"></p>
+        <div class="modale__actions">
+          <button class="bouton bouton--fantome" type="button" data-fermer>Fermer</button>
+          <button class="bouton" type="button" id="modale-suivant">Cadeau suivant</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="cadeaux.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

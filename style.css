@@ -1,0 +1,740 @@
+/* ============================================================
+   LE NOËL DE NOËLE — feuille de style
+   Palette : crème, vert sapin, or, rouge baie, pain d'épices.
+   ============================================================ */
+
+:root{
+  --creme:#FBF5EA;
+  --creme-2:#F5EAD6;
+  --papier:#FFFDF8;
+  --pin:#1F3D34;
+  --pin-2:#2E5D4B;
+  --rouge:#C4473D;
+  --rouge-fonce:#A6362D;
+  --or:#C99A3E;
+  --or-clair:#EBCB82;
+  --encre:#2B2823;
+  --doux:#6E6456;
+  --trait:#E9DDC6;
+  --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans:"Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --ombre:0 22px 55px -28px rgba(31,61,52,.35);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--creme);
+  background-image:radial-gradient(1200px 560px at 50% -180px, #FDF1D8 0%, rgba(253,241,216,0) 72%);
+  color:var(--encre);
+  font-family:var(--sans);
+  font-size:17px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+body.modale-ouverte{overflow:hidden}
+
+button{font-family:inherit}
+[hidden]{display:none !important}
+
+/* ---------- En-tête ---------- */
+
+.entete{
+  max-width:1000px;
+  margin:0 auto;
+  padding:28px 24px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  font-size:.78rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  font-weight:800;
+  color:var(--doux);
+}
+.entete__marque{display:inline-flex;align-items:center;gap:9px;color:var(--pin)}
+.entete__marque::before{content:"✦";color:var(--or);font-size:.95rem;letter-spacing:0}
+
+/* ---------- Accueil ---------- */
+
+.hero{
+  max-width:840px;
+  margin:0 auto;
+  padding:46px 22px 18px;
+  text-align:center;
+}
+.hero__surtitre{
+  margin:0 0 16px;
+  font-size:.78rem;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  font-weight:800;
+  color:var(--or);
+}
+.hero__titre{
+  margin:0;
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(3rem, 9.5vw, 5.6rem);
+  line-height:1.02;
+  letter-spacing:-.01em;
+  color:var(--pin);
+  text-wrap:balance;
+}
+.hero__titre em{
+  font-style:italic;
+  font-weight:500;
+  color:var(--rouge);
+}
+.hero__texte{
+  margin:20px auto 0;
+  max-width:33ch;
+  font-family:var(--serif);
+  font-size:clamp(1.25rem, 2.8vw, 1.6rem);
+  line-height:1.38;
+  font-weight:500;
+  color:var(--pin-2);
+  text-wrap:balance;
+}
+.hero__consigne{
+  margin:16px auto 0;
+  max-width:48ch;
+  font-size:.95rem;
+  color:var(--doux);
+}
+
+/* ---------- La scène : ciel, sapin, cadeaux ---------- */
+
+.scene{
+  position:relative;
+  max-width:960px;
+  margin:28px auto 0;
+  padding:30px 26px 38px;
+  border-radius:38px;
+  border:1px solid var(--trait);
+  overflow:hidden;
+  background:linear-gradient(180deg, #E6EEE4 0%, #F0F1E1 38%, #FAF2E1 100%);
+  box-shadow:var(--ombre);
+}
+.scene__flocons{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+
+.flocon{
+  position:absolute;
+  top:0;
+  width:var(--t,6px);
+  height:var(--t,6px);
+  border-radius:50%;
+  background:#FFFFFF;
+  opacity:0;
+  box-shadow:0 0 6px rgba(255,255,255,.8);
+  animation:tomber var(--d,14s) linear infinite;
+  animation-delay:var(--r,0s);
+}
+.luciole{
+  position:absolute;
+  width:3px;
+  height:3px;
+  border-radius:50%;
+  background:#E9BC62;
+  opacity:.45;
+  animation:scintille var(--d,3.4s) ease-in-out infinite;
+  animation-delay:var(--r,0s);
+}
+
+.sapin{
+  position:relative;
+  z-index:1;
+  width:min(420px, 84vw);
+  margin:0 auto;
+}
+.sapin__image{
+  display:block;
+  width:100%;
+  height:auto;
+  filter:drop-shadow(0 26px 24px rgba(31,61,52,.20));
+  user-select:none;
+  -webkit-user-drag:none;
+}
+
+/* Boules cliquables */
+
+.boule{
+  position:absolute;
+  width:9.2%;
+  aspect-ratio:1;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  cursor:pointer;
+  z-index:2;
+  transform:translate(-50%,-50%);
+  background:
+    radial-gradient(circle at 34% 28%, rgba(255,255,255,.9) 0, rgba(255,255,255,0) 36%),
+    radial-gradient(circle at 52% 46%, var(--b1,#F6DA8E) 0%, var(--b2,#D9A441) 62%, var(--b3,#A67722) 100%);
+  box-shadow:
+    inset -3px -4px 7px rgba(0,0,0,.20),
+    inset 2px 2px 5px rgba(255,255,255,.30),
+    0 6px 10px rgba(31,61,52,.30);
+  animation:berceau 5.2s ease-in-out infinite;
+  animation-delay:var(--retard,0s);
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.boule::before{
+  content:"";
+  position:absolute;
+  top:-16%;
+  left:50%;
+  width:38%;
+  height:26%;
+  transform:translateX(-50%);
+  background:linear-gradient(180deg,#F8DE9E,#C99A3E);
+  border-radius:3px;
+  box-shadow:0 1px 2px rgba(0,0,0,.28), inset 0 0 0 1px rgba(255,255,255,.25);
+}
+.boule:hover{transform:translate(-50%,-50%) scale(1.12);animation-play-state:paused}
+.boule:focus-visible{outline:3px solid var(--or);outline-offset:4px}
+.boule--active{
+  animation:none;
+  transform:translate(-50%,-50%) scale(1.16);
+  box-shadow:
+    inset -3px -4px 7px rgba(0,0,0,.18),
+    inset 2px 2px 6px rgba(255,255,255,.4),
+    0 0 0 5px rgba(235,203,130,.55),
+    0 0 26px 6px rgba(235,203,130,.85);
+  z-index:3;
+}
+
+/* Le vœu affiché sous le sapin */
+
+.voeu{
+  position:relative;
+  z-index:1;
+  margin:16px auto 0;
+  min-height:3.2em;
+  max-width:46ch;
+  text-align:center;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:1.24rem;
+  line-height:1.4;
+  color:var(--pin-2);
+  transition:opacity .25s ease;
+}
+.voeu strong{
+  font-style:normal;
+  font-weight:700;
+  color:var(--rouge);
+  letter-spacing:.01em;
+}
+.voeu--change{animation:voeucome .45s ease both}
+
+/* ---------- Les cadeaux ---------- */
+
+.cadeaux{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0,1fr));
+  gap:34px 36px;
+  max-width:740px;
+  margin:26px auto 0;
+}
+
+.cadeau{
+  appearance:none;
+  -webkit-appearance:none;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  padding:0;
+  border:0;
+  background:none;
+  color:inherit;
+  cursor:pointer;
+  border-radius:18px;
+}
+.cadeau:focus-visible{outline:none}
+.cadeau:focus-visible .cadeau__boite{outline:3px solid var(--or);outline-offset:8px;border-radius:16px}
+
+.cadeau__boite{
+  position:relative;
+  display:block;
+  width:100%;
+  aspect-ratio:1.14;
+  transition:transform .25s ease, filter .25s ease;
+  filter:drop-shadow(0 14px 12px rgba(31,61,52,.18));
+}
+.cadeau__boite::before{
+  content:"";
+  position:absolute;
+  left:7%;
+  right:7%;
+  bottom:-1%;
+  height:14%;
+  border-radius:50%;
+  background:radial-gradient(closest-side, rgba(31,61,52,.26), rgba(31,61,52,0));
+  z-index:0;
+}
+.cadeau__corps{
+  position:absolute;
+  left:6%;
+  right:6%;
+  top:27%;
+  bottom:8%;
+  z-index:1;
+  border-radius:9px;
+  background:linear-gradient(180deg, var(--c1,#CE5446) 0%, var(--c2,#AE3A30) 100%);
+  box-shadow:inset 0 -9px 14px rgba(0,0,0,.12), inset 0 7px 10px rgba(255,255,255,.18);
+}
+.cadeau__bande{
+  position:absolute;
+  left:6%;
+  right:6%;
+  top:48%;
+  height:11%;
+  z-index:2;
+  background:linear-gradient(180deg, var(--r1,#F6D995) 0%, var(--r2,#CFA14A) 100%);
+  box-shadow:0 1px 2px rgba(0,0,0,.14);
+}
+.cadeau__couvercle{
+  position:absolute;
+  left:0;
+  right:0;
+  top:16%;
+  height:17%;
+  z-index:3;
+  border-radius:8px;
+  background:linear-gradient(180deg, var(--c3,#DB6556) 0%, var(--c2,#AE3A30) 100%);
+  box-shadow:0 5px 8px rgba(0,0,0,.20), inset 0 3px 4px rgba(255,255,255,.24);
+  transition:transform .35s cubic-bezier(.3,1.6,.5,1);
+}
+.cadeau__ruban{
+  position:absolute;
+  left:50%;
+  top:16%;
+  bottom:8%;
+  width:13%;
+  z-index:4;
+  transform:translateX(-50%);
+  border-radius:2px;
+  background:linear-gradient(90deg, var(--r2,#CFA14A) 0%, var(--r1,#F6D995) 50%, var(--r2,#CFA14A) 100%);
+  box-shadow:0 0 0 1px rgba(0,0,0,.05);
+}
+.cadeau__noeud{
+  position:absolute;
+  left:50%;
+  top:-1%;
+  width:47%;
+  z-index:5;
+  transform:translateX(-50%);
+  line-height:0;
+}
+.cadeau__noeud svg{display:block;width:100%;height:auto;overflow:visible}
+.cadeau__noeud path,
+.cadeau__noeud ellipse{
+  fill:var(--n1,#EEC474);
+  stroke:var(--n2,#B5852F);
+  stroke-width:2.5;
+  stroke-linejoin:round;
+}
+.cadeau__coche{
+  position:absolute;
+  top:1%;
+  right:5%;
+  z-index:6;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--pin);
+  color:#F6E7C9;
+  display:grid;
+  place-items:center;
+  font-size:.9rem;
+  font-weight:800;
+  box-shadow:0 0 0 3px var(--papier), 0 4px 8px rgba(31,61,52,.3);
+  opacity:0;
+  transform:scale(.5);
+  transition:opacity .3s ease, transform .35s cubic-bezier(.3,1.6,.5,1);
+}
+
+.cadeau__etiquette{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:2.2em;
+  text-align:center;
+}
+.cadeau__nom{
+  font-weight:800;
+  font-size:.74rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--doux);
+  transition:color .2s ease;
+}
+.cadeau__titre{
+  display:none;
+  font-family:var(--serif);
+  font-style:italic;
+  font-weight:600;
+  font-size:1.24rem;
+  line-height:1.15;
+  color:var(--pin);
+}
+
+.cadeau--ouvert .cadeau__couvercle{transform:translateY(-9px)}
+.cadeau--ouvert .cadeau__coche{opacity:1;transform:scale(1)}
+.cadeau--ouvert .cadeau__nom{display:none}
+.cadeau--ouvert .cadeau__titre{display:inline}
+.cadeau--ouvert .cadeau__boite{filter:drop-shadow(0 12px 10px rgba(31,61,52,.16)) saturate(.96)}
+
+.cadeau--secousse .cadeau__boite{animation:secousse .48s ease-in-out}
+
+@media (hover:hover){
+  .cadeau:hover .cadeau__boite{transform:translateY(-7px)}
+  .cadeau:hover .cadeau__nom{color:var(--rouge)}
+  .cadeau--ouvert:hover .cadeau__boite{transform:translateY(-3px)}
+}
+
+/* Couleurs des cadeaux */
+
+.cadeau--rouge{--c1:#CE5446;--c2:#AE3A30;--c3:#DC6657;--r1:#F6D995;--r2:#CFA14A;--n1:#EEC474;--n2:#B5852F}
+.cadeau--vert{--c1:#3B7A62;--c2:#265746;--c3:#498B71;--r1:#F7E6C0;--r2:#D9BD8A;--n1:#F0DDB4;--n2:#C0A26D}
+.cadeau--or{--c1:#E2B254;--c2:#C08D2E;--c3:#EDC36C;--r1:#C4473D;--r2:#93302A;--n1:#C4473D;--n2:#8E2C26}
+.cadeau--creme{--c1:#F4E7CC;--c2:#E2CFA8;--c3:#FAF0DB;--r1:#C4473D;--r2:#96322B;--n1:#C4473D;--n2:#8E2C26}
+.cadeau--bleu{--c1:#4E8199;--c2:#356377;--c3:#5D91A9;--r1:#F6D995;--r2:#CFA14A;--n1:#EEC474;--n2:#B5852F}
+.cadeau--rose{--c1:#DE9A92;--c2:#C47870;--c3:#E8ABA3;--r1:#FBF1DC;--r2:#DCC49A;--n1:#F7E7C8;--n2:#C9AC7C}
+
+.compteur{
+  position:relative;
+  z-index:1;
+  margin:30px 0 0;
+  text-align:center;
+  font-size:.76rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  font-weight:800;
+  color:var(--doux);
+}
+.compteur strong{color:var(--rouge);font-weight:800}
+
+/* ---------- Le message final ---------- */
+
+.final{
+  max-width:780px;
+  margin:36px auto 0;
+  padding:0 16px;
+  text-align:center;
+}
+.final__carte{
+  background:var(--papier);
+  border:1px solid var(--trait);
+  border-radius:34px;
+  padding:34px 26px 38px;
+  box-shadow:var(--ombre);
+}
+.final--apparait .final__carte{animation:apparaitre .7s ease both}
+.final__img{
+  display:block;
+  width:min(180px, 50vw);
+  height:auto;
+  margin:0 auto 8px;
+  border-radius:22px;
+}
+.final__surtitre{
+  margin:0;
+  font-size:.76rem;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  font-weight:800;
+  color:var(--or);
+}
+.final__titre{
+  margin:.18em 0 .28em;
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(2.1rem, 6.5vw, 3rem);
+  line-height:1.08;
+  color:var(--pin);
+  text-wrap:balance;
+}
+.final__texte{
+  margin:0 auto;
+  max-width:42ch;
+  font-size:1.04rem;
+  line-height:1.65;
+  color:#443F37;
+  text-wrap:pretty;
+}
+.final__signature{
+  margin:18px 0 0;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:1.3rem;
+  color:var(--rouge);
+}
+.final .bouton{margin-top:26px}
+
+/* ---------- Boutons ---------- */
+
+.bouton{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:14px 28px;
+  border:0;
+  border-radius:999px;
+  cursor:pointer;
+  font:inherit;
+  font-weight:800;
+  font-size:.95rem;
+  letter-spacing:.01em;
+  background:var(--rouge);
+  color:#FFF8EC;
+  box-shadow:0 12px 26px -12px rgba(196,71,61,.7);
+  transition:transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.bouton:hover{background:#B33C33;transform:translateY(-2px)}
+.bouton:active{transform:translateY(0)}
+.bouton:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.bouton--fantome{
+  background:transparent;
+  color:var(--pin);
+  border:1.5px solid var(--trait);
+  box-shadow:none;
+}
+.bouton--fantome:hover{background:var(--creme-2)}
+
+/* ---------- La fenêtre d'un cadeau ---------- */
+
+.modale{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  display:grid;
+  place-items:center;
+  padding:16px;
+}
+.modale__fond{
+  position:absolute;
+  inset:0;
+  background:rgba(20,39,32,.58);
+  -webkit-backdrop-filter:blur(4px);
+  backdrop-filter:blur(4px);
+  animation:fondu .3s ease both;
+}
+.modale__carte{
+  position:relative;
+  width:min(480px, 100%);
+  max-height:calc(100vh - 32px);
+  max-height:calc(100dvh - 32px);
+  overflow:auto;
+  background:var(--papier);
+  border-radius:32px;
+  padding:14px 14px 26px;
+  box-shadow:0 40px 90px -28px rgba(0,0,0,.6);
+  animation:jaillir .4s cubic-bezier(.2,.9,.3,1.15) both;
+  overscroll-behavior:contain;
+}
+.modale__carte--relance{animation:none}
+.modale__image img{
+  display:block;
+  width:100%;
+  aspect-ratio:1;
+  object-fit:cover;
+  border-radius:22px;
+  background:var(--creme);
+}
+.modale__fermer{
+  position:absolute;
+  top:24px;
+  right:24px;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  border:1px solid var(--trait);
+  background:rgba(255,253,248,.94);
+  color:var(--pin);
+  font-size:1.35rem;
+  line-height:1;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  box-shadow:0 6px 14px rgba(31,61,52,.18);
+  transition:transform .2s ease, background .2s ease;
+}
+.modale__fermer:hover{transform:scale(1.07);background:#fff}
+.modale__fermer:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.modale__contenu{padding:22px 16px 0;text-align:center}
+.modale__surtitre{
+  margin:0;
+  font-size:.74rem;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  font-weight:800;
+  color:var(--or);
+}
+.modale__titre{
+  margin:.22em 0 .3em;
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(1.9rem, 6vw, 2.35rem);
+  line-height:1.08;
+  color:var(--pin);
+  text-wrap:balance;
+}
+.modale__texte{
+  margin:0 auto;
+  max-width:37ch;
+  font-size:1.03rem;
+  line-height:1.68;
+  color:#443F37;
+  text-wrap:pretty;
+}
+.modale__signature{
+  margin:16px 0 0;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:1.22rem;
+  color:var(--rouge);
+}
+.modale__actions{
+  margin-top:24px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px 12px;
+  justify-content:center;
+}
+
+/* ---------- Petites animations (étincelles, cœurs) ---------- */
+
+.etincelle{
+  position:fixed;
+  z-index:70;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  pointer-events:none;
+  background:var(--or-clair);
+  box-shadow:0 0 8px rgba(235,203,130,.9);
+  animation:eclate .75s ease-out forwards;
+}
+.coeur{
+  position:fixed;
+  z-index:60;
+  pointer-events:none;
+  line-height:1;
+  font-family:Georgia, "Times New Roman", serif;
+  animation:monte var(--dur, 2.8s) cubic-bezier(.2,.6,.3,1) forwards;
+  text-shadow:0 4px 10px rgba(196,71,61,.25);
+}
+
+/* ---------- Pied de page ---------- */
+
+.pied{
+  max-width:760px;
+  margin:44px auto 0;
+  padding:0 22px 46px;
+  text-align:center;
+  font-size:.82rem;
+  letter-spacing:.06em;
+  color:var(--doux);
+}
+.pied strong{
+  display:block;
+  margin-bottom:4px;
+  font-family:var(--serif);
+  font-style:italic;
+  font-weight:600;
+  font-size:1.25rem;
+  letter-spacing:0;
+  color:var(--pin-2);
+}
+
+/* ---------- Images clés ---------- */
+
+@keyframes tomber{
+  0%{transform:translate3d(0,-24px,0);opacity:0}
+  10%{opacity:var(--o,.8)}
+  88%{opacity:var(--o,.8)}
+  100%{transform:translate3d(var(--dx,0px), var(--chute,900px), 0);opacity:0}
+}
+@keyframes scintille{
+  0%,100%{opacity:.15;transform:scale(.7)}
+  50%{opacity:.85;transform:scale(1.25)}
+}
+@keyframes berceau{
+  0%,100%{transform:translate(-50%,-50%) rotate(-2deg)}
+  50%{transform:translate(-50%,-50%) rotate(2deg)}
+}
+@keyframes secousse{
+  0%,100%{transform:translateY(0)}
+  20%{transform:translateY(-9px) translateX(-3px)}
+  45%{transform:translateY(1px) translateX(3px)}
+  70%{transform:translateY(-5px) translateX(-2px)}
+}
+@keyframes fondu{from{opacity:0}to{opacity:1}}
+@keyframes jaillir{
+  from{opacity:0;transform:translateY(18px) scale(.95)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes apparaitre{
+  from{opacity:0;transform:translateY(22px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes voeucome{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes eclate{
+  0%{opacity:1;transform:translate(0,0) scale(1)}
+  100%{opacity:0;transform:translate(var(--dx,0px), var(--dy,0px)) scale(.25)}
+}
+@keyframes monte{
+  0%{opacity:0;transform:translate(0,0) scale(.4) rotate(0deg)}
+  12%{opacity:1}
+  100%{opacity:0;transform:translate(var(--dx,0px), var(--dy,-60vh)) scale(1.15) rotate(var(--rot,0deg))}
+}
+
+/* ---------- Adaptations écran ---------- */
+
+@media (max-width:640px){
+  body{font-size:16px}
+  .entete{padding:22px 18px 0;font-size:.7rem}
+  .hero{padding:36px 18px 12px}
+  .scene{margin:24px 10px 0;padding:24px 12px 30px;border-radius:30px}
+  .cadeaux{grid-template-columns:repeat(2, minmax(0,1fr));gap:30px 18px;margin-top:22px}
+  .cadeau__titre{font-size:1.12rem}
+  .voeu{font-size:1.14rem;padding:0 6px}
+  .modale{padding:10px}
+  .modale__carte{padding:10px 10px 22px;border-radius:28px}
+  .modale__contenu{padding:18px 10px 0}
+  .modale__fermer{top:18px;right:18px;width:38px;height:38px}
+  .final{margin-top:30px}
+  .final__carte{padding:28px 18px 32px;border-radius:28px}
+}
+
+@media (max-width:360px){
+  .cadeaux{gap:26px 12px}
+  .cadeau__nom{font-size:.66rem;letter-spacing:.1em}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+  .flocon,.luciole{display:none}
+}
